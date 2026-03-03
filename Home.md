@@ -31,7 +31,7 @@ The purpose of this laboratory was to develop a mobile application capable of co
 App Designer Setup
 1. Logged into MIT App Inventor 2.
 2. Created a new project with a unique name including team member names.
-3. In the Designer environment, added: one Button to initialize serial communication, one Label to display communication status, multiple Buttons to control robot direction (forward, backward, left, right), speed control buttons (minimum three speeds), a Serial component (Connectivity section), a Clock component (Sensors section).
+3. In the Designer environment, added: one Button to initialize serial communication, one Label to display communication status, multiple Buttons to control robot direction (forward, backward, left, right), speed control buttons (minimum three speeds), a Serial component (Connectivity section), a clock component (Sensors section).
 4. Arranged the layout logically to resemble a remote-control interface.
 
 (Insert Screenshot of Layout Screen Here)
