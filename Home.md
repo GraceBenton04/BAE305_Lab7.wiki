@@ -32,13 +32,13 @@ App Designer Setup
 1. Logged into MIT App Inventor 2.
 2. Created a new project with a unique name including team member names.
 3. In the Designer environment, added: one Button to initialize serial communication, one Label to display communication status, multiple Buttons to control robot direction (forward, backward, left, right), speed control buttons (minimum three speeds), a Serial component (Connectivity section), a Clock component (Sensors section).
-4. Arranged the layout logically to resemble a remote control interface.
+4. Arranged the layout logically to resemble a remote-control interface.
 
 (Insert Screenshot of Layout Screen Here)
 
 Blocks Programming
 5. Switched to the Blocks environment.
-6. Added blocks to: open serial communication when the initialize button was pressed, and continuously read serial data using the Clock component, display communication status in the label.
+6. Added blocks to open serial communication when the initialize button was pressed, and continuously read serial data using the Clock component, and display communication status in the label.
 7. Programmed each movement button to send text commands using: call Serial1.WriteSerial.data
 8. Ensured that each command matched the format expected by the Arduino sketch.
 
@@ -50,14 +50,14 @@ Wired Testing Procedure
 11. Connected the phone to the RedBoard using a USB-C to USB-A adapter and Arduino cable.
 12. Powered the robot using the battery pack.
 13. Pressed the initialize button to open serial communication.
-14. Pressed each directional and speed button and observed robot response.
+14. Pressed each directional and speed button and observed the robot's response.
 15 Verified: forward motion, reverse motion, left turning, right turning, speed variation. Results were observed visually and confirmed successful wired control.
 
 ### Part 3 – Wireless Remote
 
 Hardware Modifications
 1. Mounted the HC-05 Bluetooth module on the breadboard.
-2. Connected: HC-05 TX to Arduino pin 2, HC-05 RX to Arduino pin 3, Included a 1kΩ–2kΩ voltage divider on the RX line, Connected VCC and GND appropriately.
+2. Connected: HC-05 TX to Arduino pin 2, HC-05 RX to Arduino pin 3. Included a 1kΩ–2kΩ voltage divider on the RX line, Connected VCC and GND appropriately.
 3. Verified proper wiring according to the HC-05 wiring diagram.
 
 Arduino Code Modifications
@@ -76,12 +76,12 @@ App Modifications for Bluetooth
 12. Added: BluetoothClient component, ListPicker object to select paired Bluetooth device
 13. Replaced: call Serial.WriteSerial.data with call BluetoothClient.SendText
 14. Added newline command “\n” to each transmitted string.
-15. Programmed ListPicker to display paired devices and connect to selected HC-05 module.
+15. Programmed ListPicker to display paired devices and connect to the selected HC-05 module.
 
 (Insert Screenshot of Bluetooth Blocks Here)
 
 Wireless Testing Procedure
-16. Paired smartphone with HC-05 module in Android Bluetooth settings.
+16. Paired the smartphone with the HC-05 module in Android Bluetooth settings.
 17. Opened modified app.
 18. Selected HC-05 from ListPicker menu.
 19. Powered robot.
