@@ -93,7 +93,7 @@ Wireless Testing Procedure
 
 ## Discussion
 
-Part 1 - Discussion Questions: In a previous lab, we found out the minimum speed that will move the motors. What is the minimum speed that will move the complete car?
+Part 1 - Discussion Questions: In a previous lab, we found out the minimum speed that will move the motors. What is the minimum speed that will move the complete car? The lowest speed the car moved at was 65.
 
 
 
