@@ -91,10 +91,43 @@ Wireless Testing Procedure
 
 ## Results
 
+### Part 1 – Serial Control Testing
+
+The robot was successfully assembled and tested using the Arduino IDE Serial Monitor. When commands were entered (forward, backward, left, right), the robot responded correctly and consistently. The minimum PWM value required to move the fully assembled robot was determined to be 65, which is higher than the value observed for individual motors in previous labs. This increase is due to the added load of the full chassis and components.
+
+### Part 2 – Wired App Control
+
+The mobile application successfully established serial communication between the smartphone and the RedBoard using a wired USB connection. After pressing the initialize button, the communication status was displayed on the app interface.
+
+Each control button in the app (forward, backward, left, right) correctly sent commands to the robot. The robot responded as expected:
+
+Forward and backward movement worked properly
+Turning left and right was accurate
+Multiple speed settings were functional and visibly changed the robot’s motion
+
+Testing confirmed that the app replicated the functionality of the Serial Monitor while providing a more user-friendly interface.
+
+(Insert Screenshot of App Layout Here)
+(Insert Screenshot of App Blocks Here)
+
+### Part 3 – Wireless Bluetooth Control
+
+After integrating the HC-05 Bluetooth module, the system successfully transitioned to wireless communication. The smartphone was paired with the HC-05 module, and the app connected using the ListPicker feature.
+
+All commands were transmitted wirelessly and executed correctly by the robot:
+
+Directional control (forward, backward, left, right) functioned as expected
+Speed control remained consistent with wired testing
+The robot operated without any physical connection to the computer
+
+This confirmed that Bluetooth communication effectively replaced wired serial communication.
+
+(Insert Screenshot of Bluetooth Blocks Here)
+
 ## Discussion
 
-Part 1 - Discussion Questions: In a previous lab, we found out the minimum speed that will move the motors. What is the minimum speed that will move the complete car? The lowest speed the car moved at was 65.
-
-
+The minimum speed required to move the complete robot was 65, which is higher than the minimum speed required for individual motors in previous labs. This difference is due to increased system load, including the chassis weight, friction, and additional components. This demonstrates how real-world systems require more power than isolated components. The wired serial communication provided stable and immediate control of the robot. However, it limited mobility due to the physical connection. The Bluetooth system removed this limitation and allowed for full remote operation while maintaining similar responsiveness. This demonstrates the advantage of wireless communication in embedded systems, especially for mobile robotics applications. The MIT App Inventor platform allowed for efficient development of a functional control interface. The use of buttons for direction and speed made the app intuitive and easy to use. The Clock component ensured continuous communication, while the use of text-based commands mirrored the Serial Monitor approach. One key learning outcome was understanding how software (app) and hardware (Arduino + motors) integrate through communication protocols.
 
 ## Conclusion 
+
+This lab successfully demonstrated how a mobile application can be developed to control a robotic system using both wired and wireless communication methods. The robot was able to respond accurately to user inputs for direction and speed, first through serial communication and later through Bluetooth. A key takeaway from this lab is the importance of communication systems in engineering design. Transitioning from wired to wireless control significantly improved usability and system flexibility. Additionally, this lab reinforced concepts of system integration, where software, electronics, and mechanical components must all function together. Overall, this lab provided valuable experience in app development, Arduino programming, and real-world system control, which are essential skills for future engineering applications.
