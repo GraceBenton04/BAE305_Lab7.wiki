@@ -8,7 +8,7 @@ Submitted March 9, 2026
 
 ## Introduction
 
-The purpose of this laboratory was to develop a mobile application capable of controlling a SparkFun robot car through both wired serial communication and wireless Bluetooth communication. This lab introduced mobile app development using MIT App Inventor 2 and demonstrated how serial communication can be implemented between a smartphone and an Arduino-based robotic system. During the lab, the robot chassis was assembled and tested using the Arduino IDE Serial Monitor. An Android application was then developed to send directional and speed commands to the RedBoard via USB serial communication. The app was later modified to incorporate Bluetooth communication using an HC-05 module. The final outcome was a fully functional mobile app that controlled the robot wirelessly at multiple speeds and directions.
+The purpose of this laboratory was to develop a mobile application capable of controlling a SparkFun robot car through both wired serial communication and wireless Bluetooth communication. This lab introduced mobile app development using MIT App Inventor 2 and demonstrated how serial communication can be implemented between a smartphone and an Arduino-based robotic system. During the lab, the robot chassis was assembled and tested using the Arduino IDE Serial Monitor. An Android application was then developed to send directional and speed commands to the RedBoard via USB serial communication. The app was later modified to incorporate Bluetooth communication using an HC-05 module. The final outcome was a functional mobile app that controlled the robot through wired serial communication, along with a partially completed Bluetooth version intended for wireless control.
 
 ## Methods
 
@@ -73,14 +73,7 @@ App Modifications for Bluetooth<br>
 15. Programmed ListPicker to display paired devices and connect to the selected HC-05 module.<br><br>
 
 Wireless Testing Procedure<br>
-I would like to note we were not able to complete the steps, despite staying after class. We would have completed the following steps if we were able to get functionality from our system.<br>
-16. Paired the smartphone with the HC-05 module in Android Bluetooth settings.<br>
-17. Opened modified app.<br>
-18. Selected HC-05 from ListPicker menu.<br>
-19. Powered robot.<br>
-20. Tested all directional and speed buttons.<br>
-21. Observed robot response without USB cable attached.<br>
-22. Verified full wireless functionality.<br>
+The smartphone was paired with the HC-05 module, and the modified application was opened for testing. The HC-05 device was selected using the ListPicker interface, and attempts were made to establish a Bluetooth connection and send movement commands to the robot. However, the system did not respond as intended, and full wireless functionality was not achieved during the lab period.<br>
 
 ## Results
 
@@ -94,9 +87,7 @@ The mobile application successfully established serial communication between the
 
 Each control button in the app (forward, backward, left, right) correctly sent commands to the robot. The robot responded as expected:
 
-Forward and backward movement worked properly
-Turning left and right was accurate
-Multiple speed settings were functional and visibly changed the robot’s motion
+Forward and backward movement worked properly. Turning left and right was accurate. Multiple speed settings were functional and visibly changed the robot’s motion.
 
 Testing confirmed that the app replicated the functionality of the Serial Monitor while providing a more user-friendly interface.
 
@@ -108,18 +99,24 @@ Testing confirmed that the app replicated the functionality of the Serial Monito
 
 ### Part 3 – Wireless Bluetooth Control
 
-After integrating the HC-05 Bluetooth module, the system did not successfully transition to wireless communication. The smartphone was paired with the HC-05 module, and the app failed to connect using the ListPicker feature. Unfortunately, we ran out of time to finish and sort out any bugs in our app.
+After integrating the HC-05 Bluetooth module, the system did not successfully complete the transition to wireless control. The smartphone was successfully paired with the HC-05 in the Android Bluetooth settings, which verified that the module was powered and discoverable. However, the MIT App Inventor application did not establish a working connection through the ListPicker/BluetoothClient interface, so movement commands were not executed by the robot. Because of time limitations, additional debugging could not be completed during the lab session. As a result, full wireless functionality was not verified.
 
 
 <img width="775" height="548" alt="image" src="https://github.com/user-attachments/assets/d361b8ac-4997-496a-b0da-98f2e7704bfb" />
-<img width="775" height="1261" alt="image" src="https://github.com/user-attachments/assets/bac7ab06-6224-414b-a5d4-2fb51c86fd47" /><br>
+<img width="371" height="604" alt="image" src="https://github.com/user-attachments/assets/bac7ab06-6224-414b-a5d4-2fb51c86fd47" /><br>
 
-<caption> Figure 3: Block code for Bluetooth control of car(Incomplete) </caption><br><br><br>
+<caption> Figure 3: MIT App Inventor block code for Bluetooth control (incomplete) </caption><br><br><br>
 
 ## Discussion
 
-The minimum speed required to move the complete robot was 65, which is higher than the minimum speed required for individual motors in previous labs. This difference is due to increased system load, including the chassis weight, friction, and additional components. This demonstrates how real-world systems require more power than isolated components. The wired serial communication provided stable and immediate control of the robot. However, it limited mobility due to the physical connection. The Bluetooth system removed this limitation and allowed for full remote operation while maintaining similar responsiveness. This demonstrates the advantage of wireless communication in embedded systems, especially for mobile robotics applications. The MIT App Inventor platform allowed for efficient development of a functional control interface. The use of buttons for direction and speed made the app intuitive and easy to use. The Clock component ensured continuous communication, while the use of text-based commands mirrored the Serial Monitor approach. One key learning outcome was understanding how software (app) and hardware (Arduino + motors) integrate through communication protocols.
+The minimum speed required to move the complete robot was 65, which was higher than the minimum speed observed for individual motors in previous labs. This increase was likely caused by the added load of the chassis, wheels, battery pack, and friction in the complete mechanical system. This result demonstrated that component-level testing does not always predict full-system performance and that integrated systems often require additional power to overcome real operating loads.<br>
+
+The wired serial communication system functioned successfully and provided reliable control of the robot through the mobile application. Directional commands and speed changes were transmitted correctly, showing that the app interface and Arduino command-processing logic were compatible. This part of the lab demonstrated that MIT App Inventor can be used to create a practical user interface for embedded-system control.<br>
+
+The Bluetooth portion of the lab was not completed successfully, but it still provided useful insight into wireless system integration. The phone was able to pair with the HC-05 module, suggesting that the Bluetooth hardware was powered and at least partially configured correctly. However, the app did not establish a working communication link with the module, so the robot could not be controlled wirelessly. Possible causes include incorrect app block logic, formatting errors in transmitted text commands, issues with the BluetoothClient connection sequence, or problems in the Arduino code used to receive and process Bluetooth data.<br>
+
+Although the wireless system did not function completely, the lab highlighted the importance of debugging communication systems step by step. Successful embedded-system design depends not only on correct hardware wiring but also on proper coordination between software, communication protocols, and control logic. One key takeaway from this lab was the importance of verifying each subsystem independently before integrating the entire design.<br>
 
 ## Conclusion 
 
-This lab successfully demonstrated how a mobile application can be developed to control a robotic system using both wired and wireless communication methods. The robot was able to respond accurately to user inputs for direction and speed, first through serial communication and later through Bluetooth. A key takeaway from this lab is the importance of communication systems in engineering design. Transitioning from wired to wireless control significantly improved usability and system flexibility. Additionally, this lab reinforced concepts of system integration, where software, electronics, and mechanical components must all function together. Overall, this lab provided valuable experience in app development, Arduino programming, and real-world system control, which are essential skills for future engineering applications.
+This lab demonstrated how a mobile application can be used to control a robotic system through serial communication and how that system can be adapted for wireless Bluetooth control. The robot responded successfully to direction and speed commands when controlled through the wired serial interface, confirming that the app design and Arduino control logic functioned properly in that configuration. Although the Bluetooth version was not fully completed, the lab still provided valuable experience in integrating mobile software, Arduino programming, and robotic hardware. Overall, the experiment reinforced the importance of communication protocols, subsystem testing, and debugging in engineering design.
