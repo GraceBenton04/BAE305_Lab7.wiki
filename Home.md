@@ -33,56 +33,54 @@ App Designer Setup
 2. Created a new project with a unique name including team member names.
 3. In the Designer environment, added: one Button to initialize serial communication, one Label to display communication status, multiple Buttons to control robot direction (forward, backward, left, right), speed control buttons (minimum three speeds), a Serial component (Connectivity section), a clock component (Sensors section).
 4. Arranged the layout logically to resemble a remote-control interface.
-
-Blocks Programming
-5. Switched to the Blocks environment.
-6. Added blocks to open serial communication when the initialize button was pressed, and continuously read serial data using the Clock component, and display communication status in the label.
-7. Programmed each movement button to send text commands using: call Serial1.WriteSerial.data
-8. Ensured that each command matched the format expected by the Arduino sketch.
-
-Wired Testing Procedure
-9. Built the Android app (.apk file) using the Build menu.
-10. Installed the app on an Android smartphone using the QR code.
-11. Connected the phone to the RedBoard using a USB-C to USB-A adapter and Arduino cable.
-12. Powered the robot using the battery pack.
-13. Pressed the initialize button to open serial communication.
-14. Pressed each directional and speed button and observed the robot's response.
-15 Verified: forward motion, reverse motion, left turning, right turning, speed variation. Results were observed visually and confirmed successful wired control.
+<br>
+Blocks Programming<br>
+5. Switched to the Blocks environment.<br>
+6. Added blocks to open serial communication when the initialize button was pressed, and continuously read serial data using the Clock component, and display communication status in the label.<br>
+7. Programmed each movement button to send text commands using: call Serial1.WriteSerial.data<br>
+8. Ensured that each command matched the format expected by the Arduino sketch.<br>
+<br>
+Wired Testing Procedure<br>
+9. Built the Android app (.apk file) using the Build menu.<br>
+10. Installed the app on an Android smartphone using the QR code.<br>
+11. Connected the phone to the RedBoard using a USB-C to USB-A adapter and Arduino cable.<br>
+12. Powered the robot using the battery pack.<br>
+13. Pressed the initialize button to open serial communication.<br>
+14. Pressed each directional and speed button and observed the robot's response.<br>
+15 Verified: forward motion, reverse motion, left turning, right turning, speed variation. Results were observed visually and confirmed successful <br>wired control.<br>
 
 ### Part 3 – Wireless Remote
 
 Hardware Modifications
 1. Mounted the HC-05 Bluetooth module on the breadboard.
 2. Connected: HC-05 TX to Arduino pin 2, HC-05 RX to Arduino pin 3. Included a 1kΩ–2kΩ voltage divider on the RX line, Connected VCC and GND appropriately.
-3. Verified proper wiring according to the HC-05 wiring diagram.
-
-Arduino Code Modifications
-4. Added Bluetooth library code before the setup() function.
-5. Inserted initialization code inside setup() to begin Bluetooth communication.
-6. Modified the if (Serial.available() > 0) conditional to ensure movement logic continued running.
-7. Added code inside the loop() function to: read Bluetooth data, store direction and speed in variables.
-8. Added motor control functions at the end of the sketch.
-9. Uploaded modified sketch to RedBoard.
-
-(Upload Arduino source code with report)
-
-App Modifications for Bluetooth
-10. Saved a copy of the original app with a new descriptive name.
-11. Removed Serial component.
-12. Added: BluetoothClient component, ListPicker object to select paired Bluetooth device
-13. Replaced: call Serial.WriteSerial.data with call BluetoothClient.SendText
-14. Added newline command “\n” to each transmitted string.
-15. Programmed ListPicker to display paired devices and connect to the selected HC-05 module.
+3. Verified proper wiring according to the HC-05 wiring diagram.<br>
+<br>
+Arduino Code Modifications<br>
+4. Added Bluetooth library code before the setup() function.<br>
+5. Inserted initialization code inside setup() to begin Bluetooth communication.<br>
+6. Modified the if (Serial.available() > 0) conditional to ensure movement logic continued running.<br>
+7. Added code inside the loop() function to: read Bluetooth data, store direction and speed in variables.<br>
+8. Added motor control functions at the end of the sketch.<br>
+9. Uploaded modified sketch to RedBoard.<br>
+<br>
+App Modifications for Bluetooth<br>
+10. Saved a copy of the original app with a new descriptive name.<br>
+11. Removed Serial component.<br>
+12. Added: BluetoothClient component, ListPicker object to select paired Bluetooth device<br>
+13. Replaced: call Serial.WriteSerial.data with call BluetoothClient.SendText<br>
+14. Added newline command “\n” to each transmitted string.<br>
+15. Programmed ListPicker to display paired devices and connect to the selected HC-05 module.<br><br>
 
 Wireless Testing Procedure<br>
-I would like to note we were not able to complete the steps, as we ran out of time to finish the lab, despite staying after class.
-16. Paired the smartphone with the HC-05 module in Android Bluetooth settings.
-17. Opened modified app.
-18. Selected HC-05 from ListPicker menu.
-19. Powered robot.
-20. Tested all directional and speed buttons.
-21. Observed robot response without USB cable attached.
-22. Verified full wireless functionality.
+I would like to note we were not able to complete the steps, despite staying after class. We would have completed the following steps if we were able to get functionality from our system.<br>
+16. Paired the smartphone with the HC-05 module in Android Bluetooth settings.<br>
+17. Opened modified app.<br>
+18. Selected HC-05 from ListPicker menu.<br>
+19. Powered robot.<br>
+20. Tested all directional and speed buttons.<br>
+21. Observed robot response without USB cable attached.<br>
+22. Verified full wireless functionality.<br>
 
 ## Results
 
