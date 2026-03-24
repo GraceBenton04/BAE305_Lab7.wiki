@@ -2,7 +2,7 @@
 
 # Lab 7 – There's an App for That: App Development
 
-By: Grace Benton and Dainel Day
+By: Grace Benton and Daniel Day
 
 Submitted March 9, 2026
 
@@ -34,15 +34,11 @@ App Designer Setup
 3. In the Designer environment, added: one Button to initialize serial communication, one Label to display communication status, multiple Buttons to control robot direction (forward, backward, left, right), speed control buttons (minimum three speeds), a Serial component (Connectivity section), a clock component (Sensors section).
 4. Arranged the layout logically to resemble a remote-control interface.
 
-(Insert Screenshot of Layout Screen Here)
-
 Blocks Programming
 5. Switched to the Blocks environment.
 6. Added blocks to open serial communication when the initialize button was pressed, and continuously read serial data using the Clock component, and display communication status in the label.
 7. Programmed each movement button to send text commands using: call Serial1.WriteSerial.data
 8. Ensured that each command matched the format expected by the Arduino sketch.
-
-(Insert Screenshot of Blocks Here)
 
 Wired Testing Procedure
 9. Built the Android app (.apk file) using the Build menu.
@@ -78,9 +74,8 @@ App Modifications for Bluetooth
 14. Added newline command “\n” to each transmitted string.
 15. Programmed ListPicker to display paired devices and connect to the selected HC-05 module.
 
-(Insert Screenshot of Bluetooth Blocks Here)
-
-Wireless Testing Procedure
+Wireless Testing Procedure<br>
+I would like to note we were not able to complete the steps, as we ran out of time to finish the lab, despite staying after class.
 16. Paired the smartphone with the HC-05 module in Android Bluetooth settings.
 17. Opened modified app.
 18. Selected HC-05 from ListPicker menu.
@@ -107,22 +102,21 @@ Multiple speed settings were functional and visibly changed the robot’s motion
 
 Testing confirmed that the app replicated the functionality of the Serial Monitor while providing a more user-friendly interface.
 
-(Insert Screenshot of App Layout Here)
-(Insert Screenshot of App Blocks Here)
+<img width="267" height="313" alt="image" src="https://github.com/user-attachments/assets/fa44a7c7-d0fd-4c5e-af30-847a43682e98" /> <br>
+<caption> Figure 1: Layout of App </caption><br><br><br>
+
+<img width="754" height="526" alt="image" src="https://github.com/user-attachments/assets/3aa35862-e0bf-4579-861f-c7c5efea7853" /> <br>
+<caption> Figure 2: Block code for wired control of car </caption><br><br><br>
 
 ### Part 3 – Wireless Bluetooth Control
 
-After integrating the HC-05 Bluetooth module, the system successfully transitioned to wireless communication. The smartphone was paired with the HC-05 module, and the app connected using the ListPicker feature.
+After integrating the HC-05 Bluetooth module, the system did not successfully transition to wireless communication. The smartphone was paired with the HC-05 module, and the app failed to connect using the ListPicker feature. Unfortunately, we ran out of time to finish and sort out any bugs in our app.
 
-All commands were transmitted wirelessly and executed correctly by the robot:
 
-Directional control (forward, backward, left, right) functioned as expected
-Speed control remained consistent with wired testing
-The robot operated without any physical connection to the computer
+<img width="775" height="548" alt="image" src="https://github.com/user-attachments/assets/d361b8ac-4997-496a-b0da-98f2e7704bfb" />
+<img width="775" height="1261" alt="image" src="https://github.com/user-attachments/assets/bac7ab06-6224-414b-a5d4-2fb51c86fd47" /><br>
 
-This confirmed that Bluetooth communication effectively replaced wired serial communication.
-
-(Insert Screenshot of Bluetooth Blocks Here)
+<caption> Figure 3: Block code for Bluetooth control of car(Incomplete) </caption><br><br><br>
 
 ## Discussion
 
